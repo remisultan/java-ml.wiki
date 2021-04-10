@@ -134,8 +134,7 @@ You can add a new column based on the value of another using Java Functions:
   var newDf = df.map("expOfX", Math::exp, "x");
 
 
-  // You can also use more complex Function and deal with
-  // other types
+  // You can also use more complex Functions and deal with other types
   var newDf = df.map("Label Name", (Integer i) -> "Number " + i, "x");
 
 ...
