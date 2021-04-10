@@ -155,6 +155,36 @@ You can create a column based on the values of 2 others using Java BiFunctions:
 ...
 ```
 
+### Filter rows based on a column value
+
+You can filter rows of your dataframe using Java Predicates:
+
+```java
+...
+  
+  // This will only keep the rows where the value of the column "x" is prime
+  var newDf = df.filter("x", IntMath::isPrime);
+
+...
+```
+
+### Filter rows based on 2 column values
+
+You can also filter rows of your dataframe using Java BiPredicates:
+
+```java
+
+     var df = Dataframes.create(
+        new Column<>("a", List.of(0D, 1D, 2D, 3D, 4D, 5D)),
+        new Column<>("b", List.of(5D, 4D, 3D, 2D, 1D, 0D))
+    );
+
+    // This will only keep the rows where the value of the column "x" is prime
+    var newDf = df.filter("a", "b", (Double a, Double b) -> a > b);
+
+```
+
+
 
 
 
