@@ -63,6 +63,7 @@ You can also use lists to declare your columns:
     // c0, c1, ...
     var df = Dataframes.csv("/path/to/filename.csv", ";", false);
 ```
+
 ## Manipulate Dataframes
 
 ### Select a set of columns
@@ -81,7 +82,18 @@ If you only want to select a set of your columns within your dataframe:
    var newDf = df.select("x", "z");
 ```
 
+### Add a column
 
+You can add a column on the go:
+
+```java
+...
+  
+  // Will add the "w" column
+  var newDf = df.addColumn(new Column<>("w", List.of(0D, 1D, 2D, 3D, 4D, 5D, 6D, 7D, 8D, 9D)));
+
+...
+```
 
 ### Remove columns
 
@@ -98,17 +110,51 @@ Whenever you wish to remove columns:
 
 ### Supply a column
 
-Whenever you wish to remove columns: 
+You can supply an new column by with a Java Supplier lambda: 
 
 ```java
 ...
   
-  // Will only keep the "y" column
-  var newDf = df.mapWithout("x", "z");
+  // Will supply a new column with the value of the supplier
+  var newDf = df.map("expOfZero", () -> Math.exp(0));
 
 ...
 ```
 
+### Supply a column with from an existing one:
+
+You can add a new column based on the value of another using Java Functions:
+
+```java
+...
+  
+  // This will create the column "expOfX"
+  // and will apply "Math::exp" from the "x" 
+  // column to the "expOfX" column
+  var newDf = df.map("expOfX", Math::exp, "x");
+
+
+  // You can also use more complex Function and deal with
+  // other types
+  var newDf = df.map("Label Name", (Integer i) -> "Number " + i, "x");
+
+...
+```
+
+### Supply a column with from two existing columns
+
+You can create a column based on the values of 2 others using Java BiFunctions:
+
+```java
+...
+  
+  // Same as the Java Functions but it will receive 2 output columns
+  // as parameters
+  
+  var newDf = df.map("x * y", (Integer x, Long y) -> x * y, "x", "y");
+
+...
+```
 
 
 
