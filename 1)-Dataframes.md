@@ -9,24 +9,24 @@ A dataframe is a set of columns representing a data grid
 You can create a dataframe using:
 
 ```java
-    //A dataframe contains columns
-    //A column is composed of a name and set of data 
+    // A dataframe contains columns
+    // A column is composed of a name and set of data 
     var df = Dataframes.create(
         new Column<>("x", 0, 1, 2, 3, 4, 5),
         new Column<>("y", 0, 1, 2, 3, 4, 5)
     );
 
-    //Displays the last 10 lines of the dataframe
+    // Displays the last 10 lines of the dataframe
     df.tail();
 ```
 
 You can also print the content dataframe this way:
 
 ```java
-  //Defines the number of rows you want to display from the top
+  // Defines the number of rows you want to display from the top
   df.show(10)
 
-  //Defines an interval
+  // Defines an interval
   df.show(0, 10)
 ```
 
@@ -47,15 +47,15 @@ You can also use lists to declare your columns:
 ### Load a dataframe from a file
 
 ```java
-    //Loads a CSV with "," separator as default and loading
-    //the first line as the header for column names
+    // Loads a CSV with "," separator as default and loading
+    // the first line as the header for column names
     var df = Dataframes.csv("/path/to/filename.csv");
 
-    //Here you define which separator you want to use
+    // Here you define which separator you want to use
     var df = Dataframes.csv("/path/to/filename.csv", ";");
 
-    //You can also chose to have no header, the columns will default to
-    //c0, c1, ...
+    // You can also chose to have no header, the columns will default to
+    // c0, c1, ...
     var df = Dataframes.csv("/path/to/filename.csv", ";", false);
 ```
 
@@ -107,12 +107,12 @@ You can supply an new column with a Java Supplier:
 You can add a new column based on the value of another using Java Functions:
 
 ```java
-  //This will create the column "expOfX"
-  //and will apply "Math::exp" from the "x" 
-  //column to the "expOfX" column
+  // This will create the column "expOfX"
+  // and will apply "Math::exp" from the "x" 
+  // column to the "expOfX" column
   var newDf = df.map("expOfX", Math::exp, "x");
 
-  //You can also use more complex Functions and deal with other types
+  // You can also use more complex Functions and deal with other types
   var newDf = df.map("Label Name", (Integer i) -> "Number " + i, "x");
 ```
 
@@ -121,8 +121,8 @@ You can add a new column based on the value of another using Java Functions:
 You can create a column based on the values of 2 other using Java BiFunctions:
 
 ```java
-  //Same as the Java Functions but it will receive 2 output columns
-  //as parameters
+  // Same as the Java Functions but it will receive 2 output columns
+  // as parameters
   
   var newDf = df.map("x * y", (Integer x, Long y) -> x * y, "x", "y");
 ```
@@ -132,7 +132,7 @@ You can create a column based on the values of 2 other using Java BiFunctions:
 You can filter rows of your dataframe using Java Predicates:
 
 ```java
-  //This will only keep the rows where the value of the column "x" is prime
+  // This will only keep the rows where the value of the column "x" is prime
   var newDf = df.filter("x", IntMath::isPrime);
 ```
 
@@ -200,12 +200,12 @@ You can transform one of the column of your Dataframe into an ND4J vector : `IND
     
     // Will transform the column into an INDArray column vector (Matrix shape : [4, 1])
     var numberVector = df.toVector("n");
-    //Output: 
-    //[[0], 
-    // [1.0000], 
-    // [2.0000], 
-    // [3.0000], 
-    // [4.0000]]
+    // Output: 
+    // [[0], 
+    //  [1.0000], 
+    //  [2.0000], 
+    //  [3.0000], 
+    //  [4.0000]]
     
    // If your strings are number-like, it will be automatically parsed into an Double or a Long
    var numberVector = df.toVector("colorsStr");
@@ -219,21 +219,21 @@ You can transform one of the column of your Dataframe into an ND4J vector : `IND
 You can transform some of the columns or your entire Dataframe into an ND4J matrix : `INDArray`
 
 ```java
-    //Let's say you have a matrix with a few values one hot encoded
+    // Let's say you have a matrix with a few values one hot encoded
     var df = Dataframes.create(
         new Column<>("n", List.of(1, 2, 3, 4)),
         new Column<>("colorsStr", List.of("1.1", "2", "3.2", "4.4")),
         new Column<>("colors", List.of("red", "green", "blue", "yellow"))
     ).oneHotEncode("colors");
     
-   //You can define all the columns you want to include in your Matrix
+   // You can define all the columns you want to include in your Matrix
    var matrixWithColInput = df.toMatrix("n", "colorsStr", "red", "green", "blue", "yellow");
 
-   //You can remove an unwanted column before turning the dataframe into a matrix
-   //Without defining the columns
+   // You can remove an unwanted column before turning the dataframe into a matrix
+   // Without defining the columns
    var matrixWithoutColInput = df.mapWithout("colors").toMatrix();
 
-  //both result will return a matrix with the shape [4, 6]
+  // both result will return a matrix with the shape [4, 6]
 
 ```
 
