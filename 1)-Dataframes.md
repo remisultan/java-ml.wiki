@@ -28,7 +28,7 @@ import org.rsultan.dataframe.Dataframes;
 You can also print the content dataframe this way:
 
 ```java
-  // define the number of rows you want to display
+  // define the number of rows you want to display from the top
   df.show(10)
 
   // Define an interval
@@ -102,7 +102,7 @@ Whenever you wish to remove columns:
 ```java
 ...
   
-  // Will only keep the "y" column
+  // Keep all but "x" and "z" columns
   var newDf = df.mapWithout("x", "z");
 
 ...
@@ -110,7 +110,7 @@ Whenever you wish to remove columns:
 
 ### Supply a column
 
-You can supply an new column by with a Java Supplier lambda: 
+You can supply an new column with a Java Supplier: 
 
 ```java
 ...
@@ -121,7 +121,7 @@ You can supply an new column by with a Java Supplier lambda:
 ...
 ```
 
-### Supply a column with from an existing one:
+### Supply a column from an existing one:
 
 You can add a new column based on the value of another using Java Functions:
 
