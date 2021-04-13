@@ -99,5 +99,38 @@ Still using the IRIS dataset
 
 ### Kmeans
 
+```java
+   var df = Dataframes
+        .csv("C:\\Users\\33646\\dev\\nd4j-ml\\src\\main\\resources\\softmax\\iris.data", ",", false)
+        .mapWithout("c4");
+
+    // There are 3 types of Iris so let's make a cluster of 3
+    int K = 3;
+    // Training on 10 iterations
+    int epochs = 10;
+    // Strategy of initialisation (RANDOM or PLUS_PLUS)
+    InitialisationStrategy strategy = PLUS_PLUS;
+
+    // var kMeans = new KMeans(K, epochs); will default to PLUS_PLUS strategy
+    var kMeans = new KMeans(K, epochs, strategy).train(df).showMetrics();
+    kMeans.predict(df).show(20);
+    System.out.println(kMeans.getCentroids());
+```
 
 ### Kmedians
+
+Identically we can use the same dataset with KMedians. 
+The only difference with KMeans is that the distances computing strategies are different
+(KMedians uses Manathan Distances compared to Kmeans which uses Euclidian distance)
+
+```java
+    int K = 3;
+    int epochs = 10;
+    InitialisationStrategy strategy = PLUS_PLUS;
+
+    var kMedians = new KMedians(K, epochs, strategy);
+    kMedians.train(df).showMetrics();
+
+    kMedians.predict(df).show(20);
+    System.out.println(kMedians.getCentroids());
+```
