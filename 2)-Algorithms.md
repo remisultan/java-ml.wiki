@@ -50,7 +50,7 @@ Here's how you can perform Logistic regression.
         // Regularization parameter
         double lambda = 0.019;
         // Label for Logistic regression, other labels will be annotated "Not"+ label
-        String = label = "Iris-setosa"; 
+        String label = "Iris-setosa"; 
         var setosaRegression = new LogisticRegression(epoch, lr)
                 .setResponseVariableName("c4")
                 .setPredictorNames("c0", "c1", "c2", "c3")
