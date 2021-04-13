@@ -95,6 +95,9 @@ Here's how you can perform Logistic regression.
 
 ## Clustering
 
+Still using the IRIS dataset
+
 ### Kmeans
+
 
 ### Kmedians
