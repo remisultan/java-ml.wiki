@@ -69,8 +69,7 @@ Here's how you can perform Logistic regression.
         // The difference with Logistic regression is that
         // that Softmax regression handles several labels at a time
 
-        var df = Dataframes.csv(args[0], ",", false);
-        var testDf = Dataframes.csv(args[1], ",", false);
+        var df = Dataframes.csv("/path/to/iris.data", ",", false);
 
         var softmaxRegression = new SoftmaxRegression(1000, 0.1)
                 .setResponseVariableName("c4")
@@ -80,7 +79,7 @@ Here's how you can perform Logistic regression.
                 .setLossAccuracyOffset(100)
                 .train(df);
         softmaxRegression.getHistory().tail();
-        softmaxRegression.predict(testDf).show(2000);
+        softmaxRegression.predict(df).show(2000);
 
         softmaxRegression = new SoftmaxRegression(1000, 0.1)
                 .setResponseVariableName("c4")
@@ -90,7 +89,7 @@ Here's how you can perform Logistic regression.
                 .setLossAccuracyOffset(100)
                 .train(df);
         softmaxRegression.getHistory().tail();
-        softmaxRegression.predict(testDf).show(2000);
+        softmaxRegression.predict(df).show(2000);
 ```
 
 ## Clustering
@@ -101,7 +100,7 @@ Still using the IRIS dataset
 
 ```java
    var df = Dataframes
-        .csv("C:\\Users\\33646\\dev\\nd4j-ml\\src\\main\\resources\\softmax\\iris.data", ",", false)
+        .csv("/path/to/iris.data", ",", false)
         .mapWithout("c4");
 
     // There are 3 types of Iris so let's make a cluster of 3
