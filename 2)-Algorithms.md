@@ -133,3 +133,24 @@ The only difference with KMeans is that the distances computing strategies are d
     kMedians.predict(df).show(20);
     System.out.println(kMedians.getCentroids());
 ```
+
+KMedoid Evaluator
+
+This evaluator allows you to check on the best numbers for your KMeans / KMedians 
+
+```java
+    var df = Dataframes.csv("/path/to/iris.data", ",", false);
+
+    var kmedoidEvaluator = new KMedoidEvaluator(1, 14, MEDIAN);
+    kmedoidEvaluator.evaluate(df).show(20);
+
+```
+
+The result printed from the dataframe is the Weighted Sum Of Squares of each clusters.
+
+You can then determine with the [Elbow Method](https://en.wikipedia.org/wiki/Elbow_method_(clustering)) the optimal number of cluster. Then it is up to your interpretation.
+
+[An example of chart here](https://ibb.co/PG6GsW8)
+
+
+
