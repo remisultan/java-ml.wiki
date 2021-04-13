@@ -2,21 +2,23 @@
 
 ### Linear Regression
 
-Here's how you can perform linear regression
-
 ```java
-    var df = Dataframes.create(
+   var df = Dataframes.create(
         new Column<>("y",
             rangeClosed(0, 10).mapToDouble(l -> l).boxed().collect(toList())),
         new Column<>("x",
             rangeClosed(0, 10).mapToDouble(l -> l + (nextBoolean() ? 1 : -1) * nextDouble(0, 0.5))
+                .boxed()
+                .collect(toList())),
+        new Column<>("x²",
+            rangeClosed(0, 10).mapToDouble(l -> l * l + (nextBoolean() ? 1 : -1) * nextDouble(0, 0.5))
                 .boxed()
                 .collect(toList()))
     );
 
     var linearRegression = new LinearRegression()
         .setResponseVariableName("y")
-        .setPredictorNames("x")
+        .setPredictorNames("x", "x²")
         .train(df)
         .showMetrics();
 
@@ -27,9 +29,69 @@ Here's how you can perform linear regression
 
 ## Classification
 
+We're using the [IRIS dataset](https://archive.ics.uci.edu/ml/datasets/iris): 
+
 ### Logistic Regression
 
+Here's how you can perform Logistic regression.
+
+```java
+        // We are using the IRIS dataset
+        var df = Dataframes.csv("/path/to/iris.data", ",", false);
+        
+        // Number of train iteration
+        int epoch = 100;
+        // Learning Rate
+        double lr = 0.1;
+        // Loss offset for Gradient Descent
+        int alpha = 100;
+        // Regularatisation (RIDGE, LASSO. Default is no regularization)
+        Regularization ridge = RIDGE;
+        // Regularization parameter
+        double lambda = 0.019;
+        // Label for Logistic regression, other labels will be annotated "Not"+ label
+        String = label = "Iris-setosa"; 
+        var setosaRegression = new LogisticRegression(epoch, lr)
+                .setResponseVariableName("c4")
+                .setPredictorNames("c0", "c1", "c2", "c3")
+                .setLossAccuracyOffset(alpha)
+                .setRegularization(RIDGE)
+                .setLambda(lambda)
+                .setLabel(label)
+                .train(df);
+        setosaRegression.getHistory().tail();
+        setosaRegression.predict(testDf).show(2000);
+```
+
 ### Softmax Regression
+
+```java
+        // The difference with Logistic regression is that
+        // that Softmax regression handles several labels at a time
+
+        var df = Dataframes.csv(args[0], ",", false);
+        var testDf = Dataframes.csv(args[1], ",", false);
+
+        var softmaxRegression = new SoftmaxRegression(1000, 0.1)
+                .setResponseVariableName("c4")
+                .setPredictorNames("c0", "c1", "c2", "c3")
+                .setRegularization(RIDGE)
+                .setLambda(0.0014)
+                .setLossAccuracyOffset(100)
+                .train(df);
+        softmaxRegression.getHistory().tail();
+        softmaxRegression.predict(testDf).show(2000);
+
+        softmaxRegression = new SoftmaxRegression(1000, 0.1)
+                .setResponseVariableName("c4")
+                .setPredictorNames("c0", "c1", "c2", "c3")
+                .setRegularization(LASSO)
+                .setLambda(0.0014)
+                .setLossAccuracyOffset(100)
+                .train(df);
+        softmaxRegression.getHistory().tail();
+        softmaxRegression.predict(testDf).show(2000);
+```
 
 ## Clustering
 
