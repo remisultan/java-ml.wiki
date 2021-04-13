@@ -119,8 +119,8 @@ Still using the IRIS dataset
 ### Kmedians
 
 Identically we can use the same dataset with KMedians. 
-The only difference with KMeans is that the distances computing strategies are different
-(KMedians uses Manathan Distances compared to Kmeans which uses Euclidian distance)
+The only difference with KMeans is that the distance computing strategies are different
+(KMedians uses Manathan Distance compared to Kmeans which uses Euclidian distance)
 
 ```java
     int K = 3;
