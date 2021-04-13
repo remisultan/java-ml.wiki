@@ -136,7 +136,7 @@ The only difference with KMeans is that the distances computing strategies are d
 
 ### KMedoid Evaluator
 
-This evaluator allows you to check on the best numbers for your KMeans / KMedians 
+This evaluator allows you to check on the best number of clusters for your KMeans / KMedians 
 
 ```java
     var df = Dataframes.csv("/path/to/iris.data", ",", false);
