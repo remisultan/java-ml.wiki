@@ -29,7 +29,7 @@ Here's how you can perform linear regression
 
 ### Logistic Regression
 
-### Logistic Regression
+### Softmax Regression
 
 ## Clustering
 
