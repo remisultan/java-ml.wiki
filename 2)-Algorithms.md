@@ -134,7 +134,7 @@ The only difference with KMeans is that the distances computing strategies are d
     System.out.println(kMedians.getCentroids());
 ```
 
-KMedoid Evaluator
+### KMedoid Evaluator
 
 This evaluator allows you to check on the best numbers for your KMeans / KMedians 
 
