@@ -67,7 +67,7 @@ Here's how you can perform Logistic regression.
 
 ```java
         // The difference with Logistic regression is that
-        // that Softmax regression handles several labels at a time
+        // Softmax regression handles several labels at a time
 
         var df = Dataframes.csv("/path/to/iris.data", ",", false);
 
