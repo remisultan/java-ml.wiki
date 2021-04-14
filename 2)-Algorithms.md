@@ -152,5 +152,27 @@ You can then determine with the [Elbow Method](https://en.wikipedia.org/wiki/Elb
 
 [An example of chart here](https://ibb.co/PG6GsW8)
 
+### Mean Shift
+
+```java
+    var df = Dataframes.csv("/path/to/iris.data", ",", false);
+
+    int bandwidth = 2;
+    int epochs = 20;
+    var meanShift = new MeanShift(bandwidth, epochs).train(df);
+    meanShift.predict(df).tail();
+```
+
+### Mean Shift
+
+```java
+    var df = Dataframes.csv("/path/to/iris.data", ",", false);
+
+    int bandwidth = 3;
+    int epochs = 20;
+    var medianShift = new MedianShift(bandwidth, epochs).train(df);
+    medianShift.predict(df).tail();
+```
+
 
 
