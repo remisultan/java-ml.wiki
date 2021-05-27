@@ -44,10 +44,20 @@ You can also use lists to declare your columns:
     df.tail();
 ```
 
+### Create a dataframe using rows and column names
+
+```java
+    var df = Dataframes.create(
+        new String[]{"x", "y", "z"}, new Row(1, 2, 3), new Row(4, 5, 6), new Row(7, 8, 8), new Row(10, 11, 12)
+    );
+
+    df.tail();
+```
+
 ### Load a dataframe from a file
 
 ```java
-    // Loads a CSV with "," separator as default and loading
+    // Loads a CSV with "," separator and "\"" enclosures as default and loading
     // the first line as the header for column names
     var df = Dataframes.csv("/path/to/filename.csv");
 
@@ -56,7 +66,31 @@ You can also use lists to declare your columns:
 
     // You can also chose to have no header, the columns will default to
     // c0, c1, ...
-    var df = Dataframes.csv("/path/to/filename.csv", ";", false);
+    var df = Dataframes.csv("/path/to/filename.csv", ";", "\'", false);
+```
+
+### Train test shuffle split dataframes
+In order to get your data ready for ML operations, you can use the `TrainTestDataframe` decorator to help you
+
+```java
+    // Use the dedicated methods to create your dataframes
+    var df = Dataframes.trainTest(
+        new Column<>("x", 0, 1, 2, 3, 4, 5),
+        new Column<>("y", 0, 1, 2, 3, 4, 5)
+    );
+    
+    df = Dataframes.trainTest(
+        new String[]{"x", "y", "z"}, new Row(1, 2, 3), new Row(4, 5, 6), new Row(7, 8, 8), new Row(10, 11, 12)
+    );
+
+   df = Dataframes.csvTrainTest("/path/to/filename.csv", ";", "\"", false);
+
+   // You can then set your split threshold (between 0 or 1), shuffle your data, and then get your train test split data
+   // Default split value is 0.75
+   var dfSplit = df.setSplitValue(0.65).shuffle().split();
+   dfSplit.train().tail();
+   dfSplit.test().tail();
+
 ```
 
 ## Manipulate Dataframes
