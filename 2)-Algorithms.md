@@ -174,5 +174,69 @@ You can then determine with the [Elbow Method](https://en.wikipedia.org/wiki/Elb
     medianShift.predict(df).tail();
 ```
 
+## Trees
+
+### Decision Trees
+
+You can build a decision tree in order to predict a class for classification or a value for regression
+
+```java
+    int treeDepth = 5;
+    var impurityStrategy = ImpurityStrategy.GINI;
+    var decisionTreeClassifier = new DecisionTreeClassifier(treeDepth, impurityStrategy);
+    var dataframe = Dataframes.csvTrainTest("/path/to/iris.data", ",", "\"", false).shuffle();
+    var dfSplit = dataframe.setSplitValue(0.4).split();
+    decisionTreeClassifier.setResponseVariableName("c4").train(dfSplit.train());
+    var newDf = decisionTreeClassifier.predict(dfSplit.test());
+    newDf.show(0, 150);
+```
+
+Here we are using the [wine quality dataset](https://archive.ics.uci.edu/ml/datasets/wine+quality):
+
+```java
+    int treeDepth = 5;
+    var decisionTreeRegression = new DecisionTreeRegressor(treeDepth);
+    var dataframe = Dataframes.csvTrainTest("/path/to/winequality-red.csv", ";").shuffle();
+    var dfSplit = dataframe.setSplitValue(0.5).split();
+    decisionTreeRegression
+        .setResponseVariableName("quality")
+        .train(dfSplit.train());
+    var predictionDf = decisionTreeRegression.predict(dfSplit.test());
+    predictionDf.show(0, 15000);
+```
+
+### Random Forests
+
+Random forest work the same way as decision trees in terms of API. They will reduce the variance of your model with low bias
+by performing several decision trees.
+
+```java
+    int numberOfEstimators = 100;
+    var impurityStrategy = ENTROPY;
+    var randomForestClassifier = new RandomForestClassifier(numberOfEstimators, impurityStrategy)
+        .setTreeDepth(5)
+        .setSampleSizeRatio(0.4)
+        .setResponseVariableName("c4");
+    var dataframe = Dataframes.csvTrainTest("/path/to/iris.data", ",", "\"", false).shuffle();
+    var dfSplit = dataframe.setSplitValue(0.4).split();
+    randomForestClassifier.train(dfSplit.train());
+    var newDf = randomForestClassifier.predict(dfSplit.test());
+    newDf.show(0, 150);
+```
+
+```java
+    int numberOfEstimators = 10;
+    var randomForestRegression = new RandomForestRegressor(numberOfEstimators)
+        .setTreeDepth(3)
+        .setSampleFeatureSize(2)
+        .setSampleSizeRatio(0.4);
+    var dataframe = Dataframes.csvTrainTest("/path/to/winequality-red.csv", ";").shuffle();
+    var dfSplit = dataframe.setSplitValue(0.5).split();
+    randomForestRegression
+        .setResponseVariableName("quality")
+        .train(dfSplit.train());
+    var predictions = randomForestRegression.predict(dfSplit.test());
+    predictions.show(0, 15000);
+```
 
 
