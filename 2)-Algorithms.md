@@ -238,5 +238,30 @@ by performing several decision trees.
     var predictions = randomForestRegression.predict(dfSplit.test());
     predictions.show(0, 15000);
 ```
+### Saving models
+
+You might be interested of saving your model for further re-use
+
+```java
+    File file = new File("/path/to/your/file.gz");
+    RandomForestClassifier randomForestClassifier;
+    var dataframe = Dataframes.csvTrainTest(arg, ",", "\"", false).shuffle();
+    var dfSplit = dataframe.setSplitValue(0.4).split();
+    if (!file.exists()) {
+      randomForestClassifier = new RandomForestClassifier(100, ENTROPY)
+          .setTreeDepth(5)
+          .setSampleSizeRatio(0.4)
+          .setResponseVariableName("c4")
+          .train(dfSplit.train());
+      // Train first and then write your model
+      Models.write(file.toPath(), randomForestClassifier);
+    } else {
+      // Read your already existing model
+      randomForestClassifier = Models.read(file.toPath());
+    }
+
+    var newDf = randomForestClassifier.predict(dfSplit.test());
+    newDf.show(0, 150);
+```
 
 
