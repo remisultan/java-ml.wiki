@@ -174,6 +174,23 @@ You can then determine with the [Elbow Method](https://en.wikipedia.org/wiki/Elb
     medianShift.predict(df).tail();
 ```
 
+
+### DBSCAN
+Density-Based Spatial Clustering of Applications with Noise (DBSCAN) allows you to define cluster not based on the density of points in the dataset.
+Still using the IRIS dataset
+```java
+    var df = Dataframes.csv("/path/to/iris.data", ",", "\"", false);
+
+    //Radius to look for when evaluating a point 
+    int radius = 1;
+    //Minimum number of neighbours around the evaluated point
+    int minSamples = 5;
+    var predicted = new DBSCAN(radius, minSamples)
+        .predict(df.mapWithout("c4"));
+
+    predicted.addColumn(df.getColumns()[4]).show(150);
+```
+
 ## Trees
 
 ### Decision Trees
