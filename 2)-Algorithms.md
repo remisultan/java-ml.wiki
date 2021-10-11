@@ -255,6 +255,28 @@ by performing several decision trees.
     var predictions = randomForestRegression.predict(dfSplit.test());
     predictions.show(0, 15000);
 ```
+### Isolation Forests
+
+Isolation Forests is a clustering technique using ensembles like decision trees and random forest, they can be used to determines anomalies within
+a dataset or to evict outliers for future model fitting.
+
+You can use the http dataset (there is a `http_reduced.csv` for faster training and evaluation)
+
+```java
+
+    var df = Dataframes.csv("/path/to/", ",", "\"", true);
+    var trainTestDataframe = Dataframes.trainTest(df.getColumns()).setSplitValue(0.5);
+
+    int nbTrees = 200;
+    var model = new IsolationForest(nbTrees).train(df.mapWithout("attack"));
+    // Here we are using the TPRThresholdEvaluator in order to find the best threshold for our model
+    // But you can directly set your own threshold with the setAnomalyThreshold method
+    var evaluator = new TPRThresholdEvaluator("attack", "anomalies").setDesiredTPR(0.99).setLearningRate(0.02);
+    Double threshold = evaluator.evaluate(model, trainTestDataframe);
+    System.out.println("threshold = " + threshold);
+    evaluator.showMetrics();
+```
+
 ### Saving models
 
 You might be interested of saving your model for further re-use
