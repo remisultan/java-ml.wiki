@@ -257,7 +257,7 @@ by performing several decision trees.
 ```
 ### Isolation Forests
 
-Isolation Forests is a clustering technique using ensembles like decision trees and random forest, they can be used to determines anomalies within
+Isolation Forests is a clustering technique using ensembles like decision trees and random forests, they can be used to determine anomalies within
 a dataset or to evict outliers for future model fitting.
 
 You can use the http dataset (there is a `http_reduced.csv` for faster training and evaluation)
